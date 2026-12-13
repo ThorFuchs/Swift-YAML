@@ -4,8 +4,8 @@ import PackageDescription
 
 let package = Package(
     name: "Swift-YAML",
-    // Floors match Swift Content Collections, the first consumer.
-    platforms: [.macOS("27.0"), .iOS("27.0")],
+    // Apple floors match Swift-JSON. Linux and WASI need no platform entry.
+    platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "YAML", targets: ["YAML"]),
     ],
