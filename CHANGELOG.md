@@ -3,7 +3,7 @@
 This project follows [Semantic Versioning](https://semver.org). Before 1.0.0, minor
 releases may change the public API.
 
-## Unreleased
+## 0.1.2
 
 - Lower the Apple deployment floors from macOS 27 and iOS 27 to macOS 15 and iOS 18,
   matching Swift-JSON. The code uses no newer API; CI builds and tests at these floors.
