@@ -7,6 +7,8 @@ releases may change the public API.
 
 - Lower the Apple deployment floors from macOS 27 and iOS 27 to macOS 15 and iOS 18,
   matching Swift-JSON. The code uses no newer API; CI builds and tests at these floors.
+- Admit Swift-JSON 1.9.0..<2.0.0; qualify 1.9.0, 1.10.0, 1.11.0 and 1.12.1, so the
+  package resolves together with consumers on Swift-JSON 1.11 and 1.12.
 - Linux (x86_64, arm64) and WebAssembly (`wasm32-unknown-wasip1`) support is unchanged.
 
 ## 0.1.1
