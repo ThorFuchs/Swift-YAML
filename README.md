@@ -3,8 +3,11 @@
 **A pure-Swift YAML 1.2 parser that produces exact [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) values.**
 
 [![CI](https://github.com/ThorFuchs/Swift-YAML/actions/workflows/ci.yml/badge.svg)](https://github.com/ThorFuchs/Swift-YAML/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ThorFuchs/Swift-YAML?sort=semver)](https://github.com/ThorFuchs/Swift-YAML/releases)
+[![Swift 6.4](https://img.shields.io/badge/Swift-6.4-F05138.svg)](https://www.swift.org)
+[![Platforms: macOS 15+ | iOS 18+ | Linux | WASI](https://img.shields.io/badge/platforms-macOS%2015%2B%20%7C%20iOS%2018%2B%20%7C%20Linux%20%7C%20WASI-lightgrey.svg)](#installation)
+[![Documentation](https://img.shields.io/badge/docs-DocC-blue.svg)](https://thorfuchs.github.io/Swift-YAML/documentation/yaml/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-![Platforms: macOS | iOS | Linux | WebAssembly](https://img.shields.io/badge/platforms-macOS%20%7C%20iOS%20%7C%20Linux%20%7C%20WebAssembly-lightgrey.svg)
 
 [Read the documentation →](https://thorfuchs.github.io/Swift-YAML/documentation/yaml/)
 
@@ -29,7 +32,8 @@ Anything JSON cannot represent is an error rather than a silent conversion.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", from: "0.1.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.2")),
+    .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.9.0"),
 ],
 targets: [
     .target(name: "App", dependencies: [
@@ -38,6 +42,10 @@ targets: [
     ]),
 ]
 ```
+
+The package is pre-1.0: a minor release may change the public API, so depend on it with
+`.upToNextMinor(from:)`. Version 1.0 is planned. List Swift-JSON yourself when your target
+imports `JSON`; SwiftPM only lets a target use products of packages it declares.
 
 | Requirement | Supported |
 |---|---|
