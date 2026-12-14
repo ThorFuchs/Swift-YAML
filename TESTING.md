@@ -12,11 +12,15 @@ swift test -c release                              # release
 swift test --swift-sdk swift-6.4.2-RELEASE_wasm    # WebAssembly, run under WasmKit
 ```
 
-CI runs all of these on every push and pull request:
+CI runs on every push and pull request:
 
-- macOS on Xcode 27.2, plus an iOS build
-- Linux x86_64 and Linux arm64 in the `swift:6.4.2` container
-- WebAssembly with the Swift 6.4.2 WASM SDK
+- Linux x86_64 and Linux arm64 in the `swift:6.4.2` container: debug and release tests
+- WebAssembly with the Swift 6.4.2 WASM SDK: debug and release tests
+- macOS on Xcode 27.2: debug build including the tests, release build and an iOS build
+
+The library is pure Swift without platform-specific code, so the test suite runs on the
+fast Linux runners. The few macOS runners only build. The full macOS test suite (debug
+and release) runs in the weekly scheduled CI run and on manual dispatch.
 
 CI also builds the DocC documentation with warnings treated as errors.
 

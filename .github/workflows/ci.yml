@@ -80,20 +80,31 @@ jobs:
   macos:
     name: macOS
     # Swift 6.4 and the macOS 27 SDK ship with Xcode 27; macos-latest still has Swift 6.3.
+    # The xcode-27 image has few runners, so pull requests and pushes only build here:
+    # the library has no platform-specific code, and the full suite runs on Linux and WASI.
+    # The complete macOS test run happens on the weekly schedule and on manual dispatch.
     runs-on: xcode-27
     timeout-minutes: 30
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+      FULL_MACOS_TESTS: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
       - run: swift --version
-      - run: swift build
-      - run: swift test
-      - run: swift test -c release
+      - name: Build library and tests (debug)
+        run: swift build --build-tests
+      - name: Build library (release)
+        run: swift build -c release
       - name: Build for iOS
         run: xcodebuild -scheme Swift-YAML -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios" build -quiet
+      - name: Full test suite (debug)
+        if: env.FULL_MACOS_TESTS == 'true'
+        run: swift test
+      - name: Full test suite (release)
+        if: env.FULL_MACOS_TESTS == 'true'
+        run: swift test -c release
 
   docs:
     name: Documentation
