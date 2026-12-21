@@ -7,8 +7,8 @@ Add the package, parse a document, and read the result as JSON.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", .upToNextMinor(from: "0.1.2")),
-    .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "1.9.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", from: "1.0.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
 ],
 targets: [
     .target(name: "App", dependencies: [
@@ -18,7 +18,7 @@ targets: [
 ]
 ```
 
-Swift-YAML depends on Swift-JSON 1.9.0..<2.0.0, which SwiftPM resolves automatically; 1.9.0, 1.10.0, 1.11.0 and 1.12.1 are tested.
+Swift-YAML depends on Swift-JSON 2.0.0..<3.0.0, which SwiftPM resolves automatically; 2.0.0 is tested.
 
 ## Parse one document
 

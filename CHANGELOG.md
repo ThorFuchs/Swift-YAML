@@ -1,7 +1,18 @@
 # Changelog
 
-This project follows [Semantic Versioning](https://semver.org). Before 1.0.0, minor
-releases may change the public API.
+This project follows [Semantic Versioning](https://semver.org). From 1.0.0 on, only a
+major release changes the public API.
+
+## 1.0.0
+
+First stable release. The public API, error codes and format semantics are those of 0.1.2.
+
+- Require Swift-JSON 2.0.0..<3.0.0 and qualify 2.0.0. Swift-JSON 1.x is no longer
+  admitted; the code builds against Swift-JSON 2.0 without source changes.
+- The public API is stable: from now on only a major release changes it. Depend on the
+  package with `from: "1.0.0"` instead of `.upToNextMinor(from:)`.
+- Apple floors (macOS 15, iOS 18), Linux (x86_64, arm64) and WebAssembly
+  (`wasm32-unknown-wasip1`) support are unchanged.
 
 ## 0.1.2
 
