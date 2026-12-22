@@ -53,7 +53,7 @@ imports `JSON`; SwiftPM only lets a target use products of packages it declares.
 | Apple platforms | macOS 15, iOS 18 and later (the same floors as Swift-JSON); iOS is built in CI |
 | Linux | x86_64 and arm64 |
 | WebAssembly | `wasm32-unknown-wasip1` with the matching Swift.org WASM SDK |
-| Dependencies | [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) 2.0.0..<3.0.0 (tested with 2.0.0) |
+| Dependencies | [Swift-JSON](https://github.com/ThorFuchs/Swift-JSON) 2.0.0..<3.0.0 (tested with 2.0.0 and 2.0.1) |
 
 ## Usage
 

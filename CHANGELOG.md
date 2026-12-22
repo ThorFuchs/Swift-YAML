@@ -3,6 +3,11 @@
 This project follows [Semantic Versioning](https://semver.org). From 1.0.0 on, only a
 major release changes the public API.
 
+## Unreleased
+
+- Qualify Swift-JSON 2.0.1 next to 2.0.0 (`Tools/qualify-json.sh` and the CI matrix).
+  No source or dependency range change.
+
 ## 1.0.0
 
 First stable release. The public API, error codes and format semantics are those of 0.1.2.
