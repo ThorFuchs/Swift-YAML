@@ -7,7 +7,7 @@ Add the package, parse a document, and read the result as JSON.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", from: "1.0.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", from: "1.1.0"),
     .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
 ],
 targets: [

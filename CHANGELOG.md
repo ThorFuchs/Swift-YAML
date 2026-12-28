@@ -3,7 +3,7 @@
 This project follows [Semantic Versioning](https://semver.org). From 1.0.0 on, only a
 major release changes the public API.
 
-## Unreleased
+## 1.1.0
 
 - Add `YAMLParser.parseEntries`, which reads one mapping for hand-written metadata. Each
   entry has its exact value, the source text of a scalar (`007`, `1.10`) and its line. In an
