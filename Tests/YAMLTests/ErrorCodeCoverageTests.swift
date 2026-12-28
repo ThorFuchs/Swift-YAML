@@ -22,6 +22,8 @@ struct ErrorCodeCoverageTests {
         case .undefinedAlias: return stream("*missing")
         case .multipleDocuments:
             do { _ = try YAMLParser().parse("--- 1\n--- 2\n"); return nil } catch { return error }
+        case .expectedMapping:
+            do { _ = try YAMLParser().parseEntries("- a"); return nil } catch { return error }
         case .unterminatedFrontmatter:
             do { _ = try YAMLFrontmatter.split(Array("---\na: 1\n".utf8)); return nil } catch { return error }
         case .inputTooLarge: return stream("a: 1", YAMLLimits(maxInputBytes: 1))

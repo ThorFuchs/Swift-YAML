@@ -29,11 +29,12 @@ struct Parser {
     private var anchors: [String: Int] = [:]
     private var openAnchors: Set<String> = []
     private var nextAnchorID = 0
-    private(set) var nodeCount = 0
+    private(set) var nodeCount: Int
 
-    init(_ scalars: [Unicode.Scalar], limits: YAMLLimits) {
+    init(_ scalars: [Unicode.Scalar], limits: YAMLLimits, nodeCount: Int = 0) {
         scanner = Scanner(scalars)
         self.limits = limits
+        self.nodeCount = nodeCount
     }
 
     private static let defaultHandles = ["!": "!", "!!": "tag:yaml.org,2002:"]

@@ -77,6 +77,12 @@ if let front = try parser.parseFrontmatter(Array(markdown.utf8)) {
     front.bodyStartLine   // 1-based line of the first body line
 }
 
+// Hand-written metadata: valid entries survive a broken one
+let read = try parser.parseEntries("title: Guide\nversion: 1.10\ntags: [a, b\n")
+read["version"]?.value    // .number(1.1)
+read["version"]?.text     // "1.10", as written
+read.errors.first?.line   // 3
+
 // Errors are typed, positioned and stable
 do {
     _ = try parser.parse("a: 1\na: 2\n")

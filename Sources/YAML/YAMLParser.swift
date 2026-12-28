@@ -23,7 +23,8 @@ public struct YAMLParser: Sendable {
     /// An empty stream (no documents, for example only comments) yields `.null`, as does an empty document.
     /// - Throws: `YAMLError`; `.multipleDocuments` if the stream has more than one document.
     public func parse(_ bytes: [UInt8]) throws(YAMLError) -> JSON {
-        let roots = try parseNodes(bytes)
+        var usage = Usage()
+        let roots = try parseNodes(bytes, usage: &usage)
         guard roots.count <= 1 else {
             throw YAMLError(.multipleDocuments, "expected a single document, found \(roots.count)", at: roots[1].mark)
         }
@@ -39,7 +40,8 @@ public struct YAMLParser: Sendable {
 
     /// Parses every document of a stream, in order. An empty stream yields `[]`.
     public func parseStream(_ bytes: [UInt8]) throws(YAMLError) -> [JSON] {
-        let roots = try parseNodes(bytes)
+        var usage = Usage()
+        let roots = try parseNodes(bytes, usage: &usage)
         var converter = Converter(limits: limits)
         var documents: [JSON] = []
         documents.reserveCapacity(roots.count)
@@ -54,13 +56,21 @@ public struct YAMLParser: Sendable {
         try parseStream(Array(text.utf8))
     }
 
-    private func parseNodes(_ bytes: [UInt8]) throws(YAMLError) -> [Node] {
+    func parseNodes(_ bytes: [UInt8], usage: inout Usage) throws(YAMLError) -> [Node] {
         guard bytes.count <= limits.maxInputBytes else {
             throw YAMLError(.inputTooLarge, "input is larger than \(limits.maxInputBytes) bytes", line: 1, column: 1)
         }
         if Task.isCancelled { throw YAMLError(.cancelled, "parsing was cancelled", line: 1, column: 1) }
         let scalars = try decodeYAMLInput(bytes)
-        var parser = Parser(scalars, limits: limits)
+        var parser = Parser(scalars, limits: limits, nodeCount: usage.parsedNodes)
+        defer { usage.parsedNodes = parser.nodeCount }
         return try parser.parseStream()
     }
+}
+
+/// What a call has used of its limits so far.
+struct Usage {
+    var parsedNodes = 0
+    var expandedNodes = 0
+    var aliasNodes = 0
 }
