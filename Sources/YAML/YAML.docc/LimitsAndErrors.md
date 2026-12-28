@@ -15,7 +15,8 @@ Explicit ceilings that fail instead of degrading, and errors you can act on.
 
 Depth and node counts are measured on the result after alias expansion. Node counts are
 cumulative across all documents of a stream. A result is never truncated: the call either
-returns the complete value or throws.
+returns the complete value or throws. ``YAMLParser/parseEntries(_:)-([UInt8])`` skips invalid
+entries, but it also throws when a limit is exceeded.
 
 Parsing and conversion use explicit stacks rather than recursion. Deep nesting up to the
 limit is therefore safe on small thread stacks, including 512 KB task threads in debug

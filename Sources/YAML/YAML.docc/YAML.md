@@ -37,6 +37,7 @@ let value = try YAMLParser().parse("title: Hello\ncount: 3\n")
 - <doc:Frontmatter>
 - ``YAMLFrontmatter``
 - ``ParsedFrontmatter``
+- ``YAMLEntries``
 
 ### Limits and errors
 

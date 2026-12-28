@@ -16,11 +16,11 @@ struct Converter {
     private let limits: YAMLLimits
     private let jsonLimits: JSONLimits
     private var anchored: [Int: Converted] = [:]
-    private var totalNodes = 0
-    private var aliasNodes = 0
+    private(set) var usage: Usage
 
-    init(limits: YAMLLimits) {
+    init(limits: YAMLLimits, usage: Usage = Usage()) {
         self.limits = limits
+        self.usage = usage
         var jsonLimits = JSONLimits(profile: .offline)
         jsonLimits[.maxDepth] = max(jsonLimits[.maxDepth], UInt64(max(0, limits.maxDepth)) + 2)
         jsonLimits[.nodes] = max(jsonLimits[.nodes], UInt64(max(0, limits.maxNodes)) + 1)
@@ -98,8 +98,8 @@ struct Converter {
         guard let target = anchored[id] else {
             throw YAMLError(.undefinedAlias, "alias *\(name) has no preceding anchor", at: mark)
         }
-        aliasNodes += target.size
-        if aliasNodes > limits.maxAliasExpansion {
+        usage.aliasNodes += target.size
+        if usage.aliasNodes > limits.maxAliasExpansion {
             throw YAMLError(.aliasExpansionLimitExceeded, "alias expansion exceeds \(limits.maxAliasExpansion) nodes", at: mark)
         }
         if depth + target.height > limits.maxDepth {
@@ -110,11 +110,11 @@ struct Converter {
     }
 
     private mutating func countNodes(_ n: Int, at mark: Mark) throws(YAMLError) {
-        totalNodes += n
-        if totalNodes > limits.maxNodes {
+        usage.expandedNodes += n
+        if usage.expandedNodes > limits.maxNodes {
             throw YAMLError(.nodeLimitExceeded, "more than \(limits.maxNodes) nodes", at: mark)
         }
-        if totalNodes & 1023 == 0 && Task.isCancelled {
+        if usage.expandedNodes & 1023 == 0 && Task.isCancelled {
             throw YAMLError(.cancelled, "parsing was cancelled", at: mark)
         }
     }
@@ -152,17 +152,23 @@ struct Converter {
         guard let frame = stack.popLast() else { throw YAMLError(.syntax, "internal converter state error", at: .start) }
         let json: JSON
         if frame.isMapping {
-            do {
-                json = .object(try JSONObject(members: frame.members, limits: jsonLimits))
-            } catch {
-                throw YAMLError(.nodeLimitExceeded, "mapping exceeds Swift-JSON construction limits", at: frame.node.mark)
-            }
+            json = .object(try object(frame.members, at: frame.node.mark))
         } else {
             json = .array(frame.values)
         }
         let converted = Converted(json: json, size: frame.size, height: frame.height)
         try record(converted, for: frame.node)
         return converted
+    }
+
+    func object(_ members: [JSONMember], at mark: Mark) throws(YAMLError) -> JSONObject {
+        do {
+            return try JSONObject(members: members, limits: jsonLimits)
+        } catch {
+            // Swift-JSON checks for cancellation too; that is no limit.
+            if Task.isCancelled { throw YAMLError(.cancelled, "parsing was cancelled", at: mark) }
+            throw YAMLError(.nodeLimitExceeded, "mapping exceeds Swift-JSON construction limits", at: mark)
+        }
     }
 
     private static func kindName(_ json: JSON) -> String {
@@ -243,6 +249,7 @@ struct Converter {
         do {
             return .number(try JSONNumber(parsing: decimal, limits: .balanced))
         } catch {
+            if Task.isCancelled { throw YAMLError(.cancelled, "parsing was cancelled", at: mark) }
             throw YAMLError(.numberOutOfRange, "number exceeds Swift-JSON's exact-number limits", at: mark)
         }
     }

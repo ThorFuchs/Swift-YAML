@@ -32,7 +32,7 @@ Anything JSON cannot represent is an error rather than a silent conversion.
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", from: "1.0.0"),
+    .package(url: "https://github.com/ThorFuchs/Swift-YAML.git", from: "1.1.0"),
     .package(url: "https://github.com/ThorFuchs/Swift-JSON.git", from: "2.0.0"),
 ],
 targets: [
@@ -76,6 +76,12 @@ if let front = try parser.parseFrontmatter(Array(markdown.utf8)) {
     front.body            // [UInt8] after the closing fence
     front.bodyStartLine   // 1-based line of the first body line
 }
+
+// Hand-written metadata: valid entries survive a broken one
+let read = try parser.parseEntries("title: Guide\nversion: 1.10\ntags: [a, b\n")
+read["version"]?.value    // .number(1.1)
+read["version"]?.text     // "1.10", as written
+read.errors.first?.line   // 3
 
 // Errors are typed, positioned and stable
 do {

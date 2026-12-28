@@ -3,8 +3,14 @@
 This project follows [Semantic Versioning](https://semver.org). From 1.0.0 on, only a
 major release changes the public API.
 
-## Unreleased
+## 1.1.0
 
+- Add `YAMLParser.parseEntries`, which reads one mapping for hand-written metadata. Each
+  entry has its exact value, the source text of a scalar (`007`, `1.10`) and its line. In an
+  invalid document the valid entries are kept and the others are reported as errors.
+- Add the error code `expectedMapping` for a document or an entry that is not a mapping.
+- Fix: a parse that is cancelled while it builds an object or a number now fails with
+  `cancelled` instead of `nodeLimitExceeded` or `numberOutOfRange`.
 - Qualify Swift-JSON 2.0.1 next to 2.0.0 (`Tools/qualify-json.sh` and the CI matrix).
   No source or dependency range change.
 

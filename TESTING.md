@@ -37,6 +37,7 @@ CI also builds the DocC documentation with warnings treated as errors.
 | Structure | `StructureTests` | Block and flow nesting, block scalars with chomping and indentation indicators, quoted escapes and folding, comments, plain-scalar folding, aliases, anchor redefinition, BOM, CRLF. |
 | Streams | `StreamTests` | Multi-document order, directives, empty streams and documents, `multipleDocuments`. |
 | Syntax and encoding | `SyntaxErrorTests` | Positions, a catalog of malformed inputs, invalid UTF-8 and control characters, undefined and recursive aliases. |
+| Entries | `EntriesTests` | `parseEntries` equals `parse` on valid documents and adds source texts and lines. Recovery keeps every valid entry, reports each broken one at its line, handles document markers, and never recovers from limits. Cancellation is never reported as a limit. |
 | Limits | `LimitTests` | Each limit at and beyond its ceiling. Depth through aliases. Billion laughs. Depth 128 on a task thread. Cancellation. |
 | Frontmatter | `FrontmatterTests` | Splitting, absence, CRLF, BOM, trailing blanks, empty blocks, unterminated fences, file-relative error lines. |
 

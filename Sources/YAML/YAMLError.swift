@@ -26,6 +26,8 @@ public struct YAMLError: Error, Sendable, Equatable, CustomStringConvertible {
         case undefinedAlias
         /// `parse` was given a stream with more than one document.
         case multipleDocuments
+        /// `parseEntries` was given a document or an entry that is not a mapping.
+        case expectedMapping
         /// A frontmatter block opened with `---` was never closed.
         case unterminatedFrontmatter
         /// The input is larger than `YAMLLimits.maxInputBytes`.
